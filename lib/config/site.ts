@@ -1,5 +1,5 @@
 export const site = {
-  name: "MigrateFlow",
+  name: "gberaflow",
   tagline: "Change your software. Keep your business moving.",
   description:
     "Move business data between software platforms, automate complex migrations and keep your systems connected with AI-powered data intelligence.",

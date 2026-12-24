@@ -1,5 +1,5 @@
 export const contact = {
-  email: null as string | null,
+  email: "admin@gberaflow.com",
   phone: null as string | null,
   address: null as string | null,
   deliveryConfigured: false,

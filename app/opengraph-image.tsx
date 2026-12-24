@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "MigrateFlow — Change your software. Keep your business moving.";
+export const alt = "gberaflow — Change your software. Keep your business moving.";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
               />
             </svg>
           </div>
-          <div style={{ display: "flex", fontSize: 28, letterSpacing: 1 }}>MigrateFlow</div>
+          <div style={{ display: "flex", fontSize: 28, letterSpacing: 1 }}>gberaflow</div>
         </div>
         <div style={{ display: "flex", fontSize: 64, lineHeight: 1.05, maxWidth: 920 }}>
           Change your software. Keep your business moving.

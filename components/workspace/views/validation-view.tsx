@@ -121,7 +121,7 @@ function ValidationView() {
                   variant="secondary"
                   onClick={() =>
                     downloadTextFile(
-                      "migrateflow-validation-report.csv",
+                      "gberaflow-validation-report.csv",
                       validationReportCsv(result),
                       "text/csv",
                     )

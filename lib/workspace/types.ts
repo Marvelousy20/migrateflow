@@ -28,6 +28,8 @@ export type IntegrationDraft = {
   createdAt: string;
 };
 
-export const PROJECTS_KEY = "migrateflow.projects";
-export const INTEGRATIONS_KEY = "migrateflow.integrations";
-export const STORAGE_DISCLOSURE_KEY = "migrateflow.storage.disclosed";
+export const PROJECTS_KEY = "gberaflow.projects";
+export const INTEGRATIONS_KEY = "gberaflow.integrations";
+export const STORAGE_DISCLOSURE_KEY = "gberaflow.storage.disclosed";
+export const LEGACY_PROJECTS_KEY = "migrateflow.projects";
+export const LEGACY_INTEGRATIONS_KEY = "migrateflow.integrations";

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { contact } from "@/lib/config/contact";
 import { footerNav, site } from "@/lib/config/site";
 
 export function SiteFooter() {
@@ -11,6 +12,11 @@ export function SiteFooter() {
           <p className="mt-4 max-w-sm text-sm leading-6 text-steel">
             AI-powered migration and integration for businesses changing or connecting
             operational software.
+          </p>
+          <p className="mt-3 text-sm">
+            <a href={`mailto:${contact.email}`} className="text-steel hover:text-ink">
+              {contact.email}
+            </a>
           </p>
         </div>
         <FooterColumn title="Product" items={footerNav.product} />

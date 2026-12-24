@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { contact } from "@/lib/config/contact";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Terms of Service",
   description:
-    "Terms for using the MigrateFlow website and local migration workspace.",
+    "Terms for using the gberaflow website and local migration workspace.",
   path: "/terms",
 });
 
@@ -12,12 +13,12 @@ export default function TermsPage() {
   return (
     <article className="container-page max-w-[720px] py-14">
       <p className="kicker">Terms of Service</p>
-      <h1 className="mt-3 text-4xl">Using MigrateFlow</h1>
+      <h1 className="mt-3 text-4xl">Using gberaflow</h1>
       <div className="mt-8 space-y-8 text-[17px] leading-8 text-steel">
         <section>
           <h2 className="text-2xl text-ink">Authorized use</h2>
           <p className="mt-3">
-            Use this website to learn about MigrateFlow, prepare an enquiry, or plan a
+            Use this website to learn about gberaflow, prepare an enquiry, or plan a
             migration or integration in the local workspace. Only process records you are
             authorized to handle. Do not use the website to access another organisation’s
             systems or to interfere with the service.
@@ -42,7 +43,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-2xl text-ink">AI review</h2>
           <p className="mt-3">
-            MigrateFlow is designed to use AI to interpret structures, propose mappings
+            gberaflow is designed to use AI to interpret structures, propose mappings
             and identify likely issues. AI output requires human review. Uncertain
             corrections should be approved rather than assumed. Nothing on this website
             guarantees a lossless migration or uninterrupted operations.
@@ -59,7 +60,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-2xl text-ink">Intellectual property</h2>
           <p className="mt-3">
-            The MigrateFlow name, visual identity and website content belong to their
+            The gberaflow name, visual identity and website content belong to their
             respective owners. You keep rights in the business records you provide. You
             may not copy the product materials for a competing service without permission.
           </p>
@@ -84,7 +85,7 @@ export default function TermsPage() {
           <h2 className="text-2xl text-ink">Liability</h2>
           <p className="mt-3">
             The website and local workspace are provided for planning, preparation and
-            review. To the extent permitted by applicable law, MigrateFlow is not liable
+            review. To the extent permitted by applicable law, gberaflow is not liable
             for decisions made from unreviewed mappings, incomplete source files or
             records handled outside an agreed engagement.
           </p>
@@ -92,7 +93,11 @@ export default function TermsPage() {
         <section>
           <h2 className="text-2xl text-ink">Contact</h2>
           <p className="mt-3">
-            Questions about these terms can be prepared on the{" "}
+            Questions about these terms can be sent to{" "}
+            <a href={`mailto:${contact.email}`} className="font-medium text-cobalt">
+              {contact.email}
+            </a>{" "}
+            or prepared on the{" "}
             <Link href="/contact" className="font-medium text-cobalt">
               Contact page
             </Link>

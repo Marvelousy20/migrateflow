@@ -109,7 +109,7 @@ function PreparationView() {
       setStatus("Map fields and run validation before exporting.");
       return;
     }
-    downloadTextFile("migrateflow-mapped.csv", toCsv(result.mappedHeaders, result.mappedRows), "text/csv");
+    downloadTextFile("gberaflow-mapped.csv", toCsv(result.mappedHeaders, result.mappedRows), "text/csv");
     setStatus("Mapped CSV downloaded. Formula-like values were prefixed for spreadsheet safety.");
   }
 

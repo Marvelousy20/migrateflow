@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { contact, enquiryTypes } from "@/lib/config/contact";
+import { site } from "@/lib/config/site";
 import { isEmail, required } from "@/lib/validation";
 
 type Errors = Partial<
@@ -24,7 +25,7 @@ export function ContactForm() {
 
   const mailto = useMemo(() => {
     if (!contact.email || !draft) return null;
-    return `mailto:${contact.email}?subject=${encodeURIComponent(`MigrateFlow ${type} enquiry`)}&body=${encodeURIComponent(draft)}`;
+    return `mailto:${contact.email}?subject=${encodeURIComponent(`${site.name} ${type} enquiry`)}&body=${encodeURIComponent(draft)}`;
   }, [draft, type]);
 
   function validate(): Errors {
@@ -143,7 +144,8 @@ export function ContactForm() {
         <div className="rounded-[12px] border border-line bg-paper p-4">
           <p className="text-sm font-medium text-ink">Enquiry prepared</p>
           <p className="mt-1 text-sm text-steel">
-            Copy the details below to keep a record of this enquiry.
+            Open your email client to send this enquiry to {contact.email}, or copy the
+            details below.
           </p>
           <pre className="mt-3 overflow-x-auto whitespace-pre-wrap text-sm text-ink">{draft}</pre>
           <div className="mt-3 flex flex-wrap gap-2">

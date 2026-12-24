@@ -72,7 +72,7 @@ export default function NewProjectPage() {
       csvFileName: csvFile?.name,
     });
     if (csvFile) {
-      sessionStorage.setItem(`migrateflow.pendingCsv.${project.id}`, csvFile.name);
+      sessionStorage.setItem(`gberaflow.pendingCsv.${project.id}`, csvFile.name);
     }
     router.push(`/workspace/projects/${project.id}${csvFile ? "?prepare=1" : ""}`);
   }

@@ -43,7 +43,7 @@ export default function SolutionsPage() {
           <p className="kicker">Solutions</p>
           <h1 className="mt-3 text-4xl md:text-5xl">Different operators. The same need to keep records usable.</h1>
           <p className="mt-5 text-lg leading-8 text-steel">
-            MigrateFlow is designed for businesses worldwide. Dates, currencies, time zones
+            gberaflow is designed for businesses worldwide. Dates, currencies, time zones
             and record structures vary by market, so preparation has to respect the source
             data rather than assume a single format.
           </p>

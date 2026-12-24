@@ -4,7 +4,7 @@ import { CtaBand } from "@/components/marketing/cta-band";
 export const metadata = pageMetadata({
   title: "How it works",
   description:
-    "See how MigrateFlow is designed to analyse source data, prepare mappings, control transfer and verify destination records.",
+    "See how gberaflow is designed to analyse source data, prepare mappings, control transfer and verify destination records.",
   path: "/how-it-works",
 });
 
@@ -39,7 +39,7 @@ export default function HowItWorksPage() {
           <p className="kicker">Product</p>
           <h1 className="mt-3 text-4xl md:text-5xl">A controlled path from one system to the next.</h1>
           <p className="mt-5 text-lg leading-8 text-steel">
-            MigrateFlow is designed to analyse source data, map it to destination schemas,
+            gberaflow is designed to analyse source data, map it to destination schemas,
             identify inconsistencies, prepare records, execute approved transfers through
             supported connectors and verify results.
           </p>

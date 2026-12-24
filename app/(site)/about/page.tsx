@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "About us",
   description:
-    "MigrateFlow is designed to make data migration and system integration more understandable, controlled and reliable.",
+    "gberaflow is designed to make data migration and system integration more understandable, controlled and reliable.",
   path: "/about",
 });
 
@@ -18,7 +18,7 @@ export default function AboutPage() {
             <h1 className="mt-3 text-4xl md:text-5xl">Changing software should not erase operating knowledge.</h1>
             <p className="mt-5 text-lg leading-8 text-steel">
               We believe changing business software should not mean losing the knowledge a
-              company has built over years. MigrateFlow is designed to make data migration
+              company has built over years. gberaflow is designed to make data migration
               and system integration more understandable, controlled and reliable. Our
               approach combines intelligent data preparation with explicit approvals and
               verifiable outcomes.

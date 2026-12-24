@@ -1,16 +1,17 @@
-# MigrateFlow handover
+# gberaflow handover
 
 Public pages do not invent contact, legal or commercial details. The following items still need owner confirmation before launch.
 
 ## Contact
 
-- No official email, phone number or postal address was provided.
-- The contact form prepares a local enquiry draft for copying. It does not deliver messages.
-- Configure a verified contact channel and a real delivery integration before presenting the form as a submitted enquiry.
+- The published contact email is admin@gberaflow.com.
+- No phone number or postal address was provided.
+- The contact form prepares an enquiry that can be opened in the visitor’s email client. The website itself does not confirm mailbox delivery.
+- A server-side delivery integration is still needed if enquiries should be submitted without relying on the visitor’s email client.
 
 ## Legal
 
-- The legal operator name, registered address and privacy contact are not confirmed.
+- The legal operator name and registered address are not confirmed. Privacy questions can be sent to admin@gberaflow.com.
 - Privacy and Terms describe the current frontend behaviour only.
 - No jurisdiction, refund policy or governing law has been invented.
 - Legal review is required before commercial launch.

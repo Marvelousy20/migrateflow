@@ -1,4 +1,4 @@
-# MigrateFlow
+# gberaflow
 
 AI-powered business software migration and integration platform. This repository currently contains the frontend.
 

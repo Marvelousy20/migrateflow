@@ -1,5 +1,7 @@
 import {
   INTEGRATIONS_KEY,
+  LEGACY_INTEGRATIONS_KEY,
+  LEGACY_PROJECTS_KEY,
   PROJECTS_KEY,
   type IntegrationDraft,
   type ProjectMetadata,
@@ -27,10 +29,24 @@ function emit() {
   listeners.forEach((listener) => listener());
 }
 
+function readStoredJson<T>(key: string, legacyKey: string, fallback: T): T {
+  const current = window.localStorage.getItem(key);
+  if (current) return readJson<T>(key, fallback);
+  const legacy = window.localStorage.getItem(legacyKey);
+  if (!legacy) return fallback;
+  window.localStorage.setItem(key, legacy);
+  window.localStorage.removeItem(legacyKey);
+  return readJson<T>(key, fallback);
+}
+
 function hydrate() {
   if (hydrated || typeof window === "undefined") return;
-  projectsCache = readJson<ProjectMetadata[]>(PROJECTS_KEY, EMPTY_PROJECTS);
-  integrationsCache = readJson<IntegrationDraft[]>(INTEGRATIONS_KEY, EMPTY_INTEGRATIONS);
+  projectsCache = readStoredJson<ProjectMetadata[]>(PROJECTS_KEY, LEGACY_PROJECTS_KEY, EMPTY_PROJECTS);
+  integrationsCache = readStoredJson<IntegrationDraft[]>(
+    INTEGRATIONS_KEY,
+    LEGACY_INTEGRATIONS_KEY,
+    EMPTY_INTEGRATIONS,
+  );
   hydrated = true;
 }
 
@@ -89,5 +105,7 @@ export function clearWorkspaceStorage() {
   integrationsCache = EMPTY_INTEGRATIONS;
   window.localStorage.removeItem(PROJECTS_KEY);
   window.localStorage.removeItem(INTEGRATIONS_KEY);
+  window.localStorage.removeItem(LEGACY_PROJECTS_KEY);
+  window.localStorage.removeItem(LEGACY_INTEGRATIONS_KEY);
   emit();
 }

@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/marketing/contact-form";
+import { contact } from "@/lib/config/contact";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -18,7 +19,11 @@ export default function ContactPage() {
           <p className="mt-5 text-lg text-steel">
             Use this form for migration planning, ongoing integration, enterprise scope,
             white-label delivery, SaaS onboarding or privacy questions. Include the source
-            and destination when you know them.
+            and destination when you know them. You can also email{" "}
+            <a href={`mailto:${contact.email}`} className="font-medium text-cobalt">
+              {contact.email}
+            </a>
+            .
           </p>
           <div className="mt-8 space-y-4">
             {[
