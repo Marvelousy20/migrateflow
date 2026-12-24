@@ -55,14 +55,14 @@ const steps = [
 
 const faqs = [
   {
-    question: "Is gberaflow an Excel conversion tool?",
+    question: "Is Gberaflow an Excel conversion tool?",
     answer:
       "No. Spreadsheets can be a source, but the product is designed to analyse operational records, map them to a destination system, prepare them for transfer and verify the result.",
   },
   {
     question: "Does changing software require rebuilding years of records?",
     answer:
-      "The purpose of gberaflow is to carry customers, products, orders, invoices, inventory, suppliers and relationships across with a controlled plan, rather than recreating them by hand.",
+      "The purpose of Gberaflow is to carry customers, products, orders, invoices, inventory, suppliers and relationships across with a controlled plan, rather than recreating them by hand.",
   },
   {
     question: "Are migration and ongoing integration the same service?",

@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How gberaflow handles information entered on this website, including contact enquiries and local workspace records.",
+    "How Gberaflow handles information entered on this website, including contact enquiries and local workspace records.",
   path: "/privacy",
 });
 
