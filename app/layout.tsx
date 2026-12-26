@@ -25,16 +25,24 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · AI-powered software migration`,
+    default: site.title,
     template: `%s · ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.name} · AI-powered software migration`,
+    title: site.title,
     description: site.description,
     siteName: site.name,
     type: "website",
+    url: "/",
+    locale: "en_GB",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
   },
 };
 

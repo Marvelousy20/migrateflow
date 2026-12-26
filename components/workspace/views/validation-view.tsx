@@ -20,7 +20,8 @@ export default function ValidationPage() {
 
 function ValidationView() {
   const searchParams = useSearchParams();
-  const { projects, datasets, validations, mappings, targets, runValidation } = useWorkspace();
+  const { projects, datasets, validations, mappings, targets, approvedMappings, runValidation } =
+    useWorkspace();
   const [projectId, setProjectId] = useState(searchParams.get("project") ?? "");
   const selectedProjectId = projectId || projects[0]?.id || "";
   const result = selectedProjectId ? validations[selectedProjectId] : undefined;
@@ -30,7 +31,7 @@ function ValidationView() {
     return (
       <EmptyState
         title="No records to review"
-        copy="Create a project, load a CSV export and map fields before reviewing local validation."
+        copy="Create a project, load a CSV export, review AI-assisted mappings and approve them before validation."
         href="/workspace/projects/new"
         action="Start a migration"
       />
@@ -41,8 +42,8 @@ function ValidationView() {
     <>
       <PageHeader
         kicker="Validation"
-        title="Local review"
-        copy="These checks describe the selected file on this device. They are not destination verification and they are not a completed migration."
+        title="Integrity review"
+        copy="Deterministic checks cover required fields, duplicates and formatting in the selected file. They support review. They are not destination verification and they are not a completed migration."
       />
       <div className="mb-4 max-w-sm">
         <Field label="Project" htmlFor="project">
@@ -68,14 +69,21 @@ function ValidationView() {
             <Button
               type="button"
               onClick={() => {
+                if (!approvedMappings[selectedProjectId]) return;
                 runValidation(selectedProjectId, mappings[selectedProjectId], targets[selectedProjectId]);
               }}
+              disabled={!approvedMappings[selectedProjectId]}
             >
-              Refresh local validation
+              Refresh validation
             </Button>
+            {!approvedMappings[selectedProjectId] ? (
+              <p className="mt-3 text-sm text-steel">
+                Approve the mapping on the preparation page before validation.
+              </p>
+            ) : null}
           </div>
           {!result ? (
-            <p className="text-steel">Save a mapping and run local validation to see accepted, rejected and unmapped counts.</p>
+            <p className="text-steel">Approve a mapping and run validation to see accepted, rejected and unmapped counts.</p>
           ) : (
             <>
               <div className="grid gap-4 md:grid-cols-3">

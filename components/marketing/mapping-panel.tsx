@@ -9,8 +9,8 @@ export function MappingPanel() {
   return (
     <div className="overflow-hidden rounded-[14px] border border-white/10 bg-[#132233]">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-        <p className="mono text-xs uppercase tracking-[0.12em] text-mint">Field mapping</p>
-        <p className="mono text-xs text-white/60">Conceptual labels</p>
+        <p className="mono text-xs uppercase tracking-[0.12em] text-mint">Intelligent field mapping</p>
+        <p className="mono text-xs text-white/60">Product example</p>
       </div>
       <div className="overflow-x-auto">
         <table className="min-w-full text-left text-sm">
@@ -32,6 +32,9 @@ export function MappingPanel() {
           </tbody>
         </table>
       </div>
+      <p className="border-t border-white/10 px-4 py-3 text-xs text-white/60">
+        Example field labels for illustration. These are not customer records.
+      </p>
     </div>
   );
 }

@@ -1,19 +1,20 @@
 import { CtaBand } from "@/components/marketing/cta-band";
 import { ButtonLink } from "@/components/ui/button";
+import { enquiryHref } from "@/lib/config/contact";
 import { exampleRoutes } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Migrations",
   description:
-    "Plan CRM, commerce, accounting, ERP and database migrations with AI-assisted mapping, preparation and verification.",
+    "AI-powered data migration for CRM, commerce, accounting, ERP, inventory and legacy databases, with intelligent mapping, validation and verification.",
   path: "/migrations",
 });
 
 const categories = [
   {
     title: "CRM systems",
-    copy: "Customer records, leads, sales pipelines and communication histories, subject to the fields each platform can receive.",
+    copy: "Customer records, leads, sales pipelines and communication histories, mapped to the fields each platform can receive.",
   },
   {
     title: "E-commerce platforms",
@@ -39,22 +40,23 @@ export default function MigrationsPage() {
       <section className="section-pad">
         <div className="container-page grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
-            <p className="kicker">Migrations</p>
+            <p className="kicker">AI-powered data migration</p>
             <h1 className="mt-3 text-4xl md:text-5xl">Carry the records the business still runs on.</h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-steel">
-              A migration is a one-time move of operational records from a source system to
-              a destination. Planning starts with spreadsheet-to-CRM and catalogue routes,
-              then expands as supported connectors are confirmed.
+              AI-powered data migration is a one-time move of business records between
+              software systems, including CRM, accounting, e-commerce, ERP, inventory and
+              legacy databases. Gberaflow uses AI to analyse structures, recommend
+              mappings and validate records before an approved transfer.
             </p>
           </div>
           <div className="rounded-[14px] border border-line bg-white p-5">
-            <p className="text-sm font-semibold">Need a different pair?</p>
+            <p className="text-sm font-semibold">Need a different software combination?</p>
             <p className="mt-2 text-sm text-steel">
               Send the source, destination and record types. Availability is confirmed
-              against supported scope.
+              for the specific route.
             </p>
             <div className="mt-4">
-              <ButtonLink href="/contact">Enquire about a route</ButtonLink>
+              <ButtonLink href={enquiryHref("migration")}>Enquire about a route</ButtonLink>
             </div>
           </div>
         </div>
@@ -73,11 +75,12 @@ export default function MigrationsPage() {
 
       <section className="section-pad">
         <div className="container-page">
-          <p className="kicker">Example routes</p>
-          <h2 className="mt-3 text-3xl">Common migration needs, not live integrations.</h2>
+          <p className="kicker">Migration routes</p>
+          <h2 className="mt-3 text-3xl">Explore common migration routes.</h2>
           <p className="mt-3 max-w-2xl text-steel">
-            These pairs illustrate the kinds of moves businesses ask for. They are not
-            connected systems, partnerships or a statement of current availability.
+            These pairs illustrate common business moves. They are examples for planning
+            and do not represent partnerships or live connections. If your combination
+            needs confirmation, send an availability enquiry.
           </p>
           <div className="mt-8 overflow-x-auto rounded-[14px] border border-line bg-white">
             <table className="min-w-full text-left text-sm">
@@ -98,6 +101,11 @@ export default function MigrationsPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="mt-6">
+            <ButtonLink href={enquiryHref("migration")} variant="secondary">
+              Request an availability check
+            </ButtonLink>
           </div>
         </div>
       </section>

@@ -1,15 +1,18 @@
 # Gberaflow
 
-AI-powered business software migration and integration platform. This repository currently contains the frontend.
+AI-powered software migration and integration platform.
 
 ## Getting started
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+Set `RESEND_API_KEY` and a verified `CONTACT_FROM_EMAIL` before contact enquiries can be delivered to `admin@gberaflow.com`. Set `AI_GATEWAY_API_KEY` or `OPENAI_API_KEY` before AI mapping can return suggestions.
 
 ## Scripts
 

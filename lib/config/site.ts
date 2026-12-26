@@ -1,9 +1,10 @@
 export const site = {
   name: "Gberaflow",
+  title: "Gberaflow — AI-Powered Software Migration & Integration",
   tagline: "Change your software. Keep your business moving.",
   description:
-    "Move business data between software platforms, automate complex migrations and keep your systems connected with AI-powered data intelligence.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    "Gberaflow is an AI-powered software migration and integration platform that helps businesses transfer operational data, automate intelligent field mapping, validate records and connect business systems.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.gberaflow.com",
   locale: "en",
 } as const;
 

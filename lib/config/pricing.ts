@@ -3,22 +3,24 @@ export const pricing = {
   migrations: [
     {
       id: "starter",
-      name: "Starter migration",
+      name: "Starter Migration",
       price: "From $149",
       cadence: "One-time",
-      summary: "File-based migration with a defined record scope.",
+      enquiryType: "migration",
+      summary: "AI-assisted file-based migration with a defined record scope.",
       points: [
         "One source export and one destination schema",
-        "Field mapping and local validation review",
+        "Intelligent field mapping and validation review",
         "Defined record types agreed before work begins",
       ],
     },
     {
       id: "business",
-      name: "Business migration",
+      name: "Business Migration",
       price: "From $499",
       cadence: "One-time",
-      summary: "Multiple record types with a scoped assessment.",
+      enquiryType: "migration",
+      summary: "Multiple record types with AI-assisted mapping and a scoped assessment.",
       points: [
         "Customers, products, orders or related operational records",
         "Relationship and duplicate review before transfer",
@@ -27,9 +29,10 @@ export const pricing = {
     },
     {
       id: "enterprise",
-      name: "Enterprise",
-      price: "Custom quote",
+      name: "Enterprise Migration",
+      price: "Custom pricing",
       cadence: "Scoped engagement",
+      enquiryType: "enterprise",
       summary: "Complex routes, higher volume and controlled cutover.",
       points: [
         "Legacy databases, ERP estates and multi-entity records",
@@ -39,26 +42,29 @@ export const pricing = {
     },
   ],
   integration: {
-    name: "Ongoing integration",
+    name: "Ongoing Integration",
     price: "From $49/month",
+    enquiryType: "integration",
     summary:
-      "Authorized synchronization between supported systems. Scope, events and usage are confirmed by quote.",
+      "Intelligent synchronization between supported systems. Scope, events and usage are confirmed by quote.",
     points: [
-      "Approved events, mapping and validation",
+      "Approved events, AI-assisted mapping and validation",
       "Synchronization monitoring and exception review",
       "Usage and supported routes confirmed before activation",
     ],
   },
   packages: [
     {
-      name: "White-label migration",
+      name: "White-label Migration",
+      enquiryType: "white-label",
       summary:
-        "Scoped enquiry for software companies that need migration delivery under their own customer experience.",
+        "Custom pricing for software companies that need AI-powered migration delivery under their own customer experience.",
     },
     {
-      name: "SaaS onboarding",
+      name: "SaaS Onboarding",
+      enquiryType: "onboarding",
       summary:
-        "Scoped enquiry for SaaS teams bringing customer records onto a new platform during implementation.",
+        "Custom pricing for SaaS teams bringing customer records onto a new platform during implementation.",
     },
   ],
 } as const;

@@ -1,11 +1,14 @@
+import { Suspense } from "react";
 import { ContactForm } from "@/components/marketing/contact-form";
 import { contact } from "@/lib/config/contact";
 import { pageMetadata } from "@/lib/metadata";
 
+export const instant = false;
+
 export const metadata = pageMetadata({
   title: "Contact us",
   description:
-    "Enquire about a migration, ongoing integration, enterprise scope, white-label delivery or SaaS onboarding.",
+    "Enquire about AI-powered migration, ongoing integration, enterprise scope, white-label delivery or SaaS onboarding.",
   path: "/contact",
 });
 
@@ -39,7 +42,9 @@ export default function ContactPage() {
           </div>
         </div>
         <div className="rounded-[14px] border border-line bg-white p-6">
-          <ContactForm />
+          <Suspense fallback={<p className="text-steel">Loading enquiry form…</p>}>
+            <ContactForm />
+          </Suspense>
         </div>
       </div>
     </section>

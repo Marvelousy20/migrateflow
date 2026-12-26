@@ -49,8 +49,8 @@ export default function IntegrationsWorkspacePage() {
       <PageHeader
         kicker="Integrations"
         title="Integration planning"
-        copy="Draft the systems, event, record type, direction and frequency. This workspace does not open a live connection or start synchronization."
-        action={<ButtonLink href="/contact">Enquire about execution</ButtonLink>}
+        copy="Draft the systems, approved event, record type, direction and frequency for intelligent system integration. Live synchronization is confirmed for a supported route."
+        action={<ButtonLink href="/contact?type=integration">Enquire about integration</ButtonLink>}
       />
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
         <form onSubmit={onSubmit} className="space-y-4 rounded-[14px] border border-line bg-white p-5" noValidate>

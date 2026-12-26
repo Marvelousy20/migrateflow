@@ -5,12 +5,12 @@ export function FlowDiagram() {
       <div className="relative">
         <div className="mb-4 flex items-center justify-between gap-3">
           <p className="kicker">Source to destination</p>
-          <p className="mono text-[11px] text-steel">Conceptual flow</p>
+          <p className="mono text-[11px] text-steel">Migration workflow</p>
         </div>
         <svg viewBox="0 0 560 340" className="h-auto w-full" role="img" aria-labelledby="flow-title flow-desc">
-          <title id="flow-title">Conceptual migration flow</title>
+          <title id="flow-title">AI-powered migration workflow</title>
           <desc id="flow-desc">
-            Source records pass through mapping, validation and transfer stages into a destination system.
+            Source records pass through AI mapping, validation and transfer stages into a destination system.
           </desc>
           <rect x="12" y="36" width="118" height="268" rx="12" fill="#F5F6F2" stroke="#DCE2E7" />
           <text x="26" y="62" fill="#607084" fontSize="11" fontFamily="ui-monospace, monospace">
@@ -79,7 +79,7 @@ export function FlowDiagram() {
           ))}
         </svg>
         <p className="mt-3 text-sm text-steel">
-          Field labels illustrate the intended path. They are not live records or an active connection.
+          Illustrative record types for the migration path. They are not live customer data or a completed transfer.
         </p>
       </div>
     </div>

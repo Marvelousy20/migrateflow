@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import type { MappingSuggestionResult } from "@/lib/ai/mapping-types";
 import { parseCsv } from "@/lib/csv/parse";
 import {
   clearWorkspaceStorage,
@@ -38,10 +39,14 @@ type WorkspaceContextValue = {
   mappings: Record<string, FieldMapping[]>;
   targets: Record<string, TargetField[]>;
   validations: Record<string, ValidationResult>;
+  suggestions: Record<string, MappingSuggestionResult>;
+  approvedMappings: Record<string, boolean>;
   createProject: (project: Omit<ProjectMetadata, "id" | "createdAt">) => ProjectMetadata;
   updateProject: (id: string, patch: Partial<ProjectMetadata>) => void;
   loadCsv: (projectId: string, file: File) => Promise<void>;
   setMapping: (projectId: string, mapping: FieldMapping[], targetFields: TargetField[]) => void;
+  setSuggestions: (projectId: string, result: MappingSuggestionResult) => void;
+  approveMapping: (projectId: string, mapping: FieldMapping[], targetFields: TargetField[]) => void;
   runValidation: (
     projectId: string,
     mappingOverride?: FieldMapping[],
@@ -73,6 +78,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [mappings, setMappings] = useState<Record<string, FieldMapping[]>>({});
   const [targets, setTargets] = useState<Record<string, TargetField[]>>({});
   const [validations, setValidations] = useState<Record<string, ValidationResult>>({});
+  const [suggestions, setSuggestionState] = useState<Record<string, MappingSuggestionResult>>({});
+  const [approvedMappings, setApprovedMappings] = useState<Record<string, boolean>>({});
 
   const persistProjects = useCallback((next: ProjectMetadata[]) => {
     saveProjects(next);
@@ -85,17 +92,19 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         id: crypto.randomUUID(),
         createdAt: new Date().toISOString(),
       };
-      persistProjects([created, ...projects]);
+      persistProjects([created, ...getProjectsSnapshot()]);
       return created;
     },
-    [persistProjects, projects],
+    [persistProjects],
   );
 
   const updateProject = useCallback(
     (id: string, patch: Partial<ProjectMetadata>) => {
-      persistProjects(projects.map((project) => (project.id === id ? { ...project, ...patch } : project)));
+      persistProjects(
+        getProjectsSnapshot().map((project) => (project.id === id ? { ...project, ...patch } : project)),
+      );
     },
-    [persistProjects, projects],
+    [persistProjects],
   );
 
   const loadCsv = useCallback(
@@ -112,19 +121,49 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           malformed: parsed.malformed,
         },
       }));
+      setMappings((current) => {
+        const next = { ...current };
+        delete next[projectId];
+        return next;
+      });
+      setSuggestionState((current) => {
+        const next = { ...current };
+        delete next[projectId];
+        return next;
+      });
+      setApprovedMappings((current) => ({ ...current, [projectId]: false }));
+      setValidations((current) => {
+        const next = { ...current };
+        delete next[projectId];
+        return next;
+      });
       persistProjects(
-        projects.map((project) =>
+        getProjectsSnapshot().map((project) =>
           project.id === projectId ? { ...project, csvFileName: file.name } : project,
         ),
       );
     },
-    [persistProjects, projects],
+    [persistProjects],
   );
 
   const setMapping = useCallback(
     (projectId: string, mapping: FieldMapping[], targetFields: TargetField[]) => {
       setMappings((current) => ({ ...current, [projectId]: mapping }));
       setTargets((current) => ({ ...current, [projectId]: targetFields }));
+      setApprovedMappings((current) => ({ ...current, [projectId]: false }));
+    },
+    [],
+  );
+
+  const setSuggestions = useCallback((projectId: string, result: MappingSuggestionResult) => {
+    setSuggestionState((current) => ({ ...current, [projectId]: result }));
+  }, []);
+
+  const approveMapping = useCallback(
+    (projectId: string, mapping: FieldMapping[], targetFields: TargetField[]) => {
+      setMappings((current) => ({ ...current, [projectId]: mapping }));
+      setTargets((current) => ({ ...current, [projectId]: targetFields }));
+      setApprovedMappings((current) => ({ ...current, [projectId]: true }));
     },
     [],
   );
@@ -151,11 +190,11 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     (draft: Omit<IntegrationDraft, "id" | "createdAt">) => {
       const next = [
         { ...draft, id: crypto.randomUUID(), createdAt: new Date().toISOString() },
-        ...integrations,
+        ...getIntegrationsSnapshot(),
       ];
       saveIntegrations(next);
     },
-    [integrations],
+    [],
   );
 
   const resetWorkspace = useCallback(() => {
@@ -164,6 +203,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setMappings({});
     setTargets({});
     setValidations({});
+    setSuggestionState({});
+    setApprovedMappings({});
   }, []);
 
   const value = useMemo(
@@ -175,10 +216,14 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       mappings,
       targets,
       validations,
+      suggestions,
+      approvedMappings,
       createProject,
       updateProject,
       loadCsv,
       setMapping,
+      setSuggestions,
+      approveMapping,
       runValidation,
       saveIntegration,
       resetWorkspace,
@@ -191,10 +236,14 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       mappings,
       targets,
       validations,
+      suggestions,
+      approvedMappings,
       createProject,
       updateProject,
       loadCsv,
       setMapping,
+      setSuggestions,
+      approveMapping,
       runValidation,
       saveIntegration,
       resetWorkspace,

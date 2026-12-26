@@ -13,7 +13,7 @@ const steps = ["Project", "Systems", "Records", "Review"];
 
 export default function NewProjectPage() {
   const router = useRouter();
-  const { createProject } = useWorkspace();
+  const { createProject, loadCsv } = useWorkspace();
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [sourceCategory, setSourceCategory] = useState("");
@@ -63,18 +63,28 @@ export default function NewProjectPage() {
 
   async function save() {
     setSaving(true);
-    const project = createProject({
-      name: name.trim(),
-      sourceCategory,
-      destinationCategory,
-      recordTypes: selectedRecords,
-      estimatedVolume,
-      csvFileName: csvFile?.name,
-    });
-    if (csvFile) {
-      sessionStorage.setItem(`gberaflow.pendingCsv.${project.id}`, csvFile.name);
+    setError("");
+    try {
+      const project = createProject({
+        name: name.trim(),
+        sourceCategory,
+        destinationCategory,
+        recordTypes: selectedRecords,
+        estimatedVolume,
+        csvFileName: csvFile?.name,
+      });
+      if (csvFile) {
+        await loadCsv(project.id, csvFile);
+      }
+      router.push(
+        csvFile
+          ? `/workspace/preparation?project=${project.id}`
+          : `/workspace/projects/${project.id}`,
+      );
+    } catch {
+      setError("The project could not be saved. Try again.");
+      setSaving(false);
     }
-    router.push(`/workspace/projects/${project.id}${csvFile ? "?prepare=1" : ""}`);
   }
 
   return (
@@ -168,7 +178,7 @@ export default function NewProjectPage() {
             <Field
               label="Optional CSV export"
               htmlFor="csv"
-              hint="The file is read in this browser after the project is saved. Contents stay in memory for this session."
+              hint="The file is read in this browser after the project is saved. Contents stay in memory for this session and can be mapped with AI assistance."
             >
               <Input
                 id="csv"
@@ -207,8 +217,8 @@ export default function NewProjectPage() {
             </div>
             <p className="text-steel">
               Saving stores non-sensitive project metadata in this browser. If you selected a
-              CSV, choose it again on the preparation page so the records can be read for this
-              session.
+              CSV, it is loaded into this session so AI-assisted mapping and validation can
+              begin. This prepares records; it does not complete a destination migration.
             </p>
           </dl>
         ) : null}

@@ -2,7 +2,6 @@ export const contact = {
   email: "admin@gberaflow.com",
   phone: null as string | null,
   address: null as string | null,
-  deliveryConfigured: false,
 } as const;
 
 export const enquiryTypes = [
@@ -16,3 +15,11 @@ export const enquiryTypes = [
 ] as const;
 
 export type EnquiryType = (typeof enquiryTypes)[number]["value"];
+
+export function isEnquiryType(value: string | null | undefined): value is EnquiryType {
+  return enquiryTypes.some((item) => item.value === value);
+}
+
+export function enquiryHref(type?: EnquiryType) {
+  return type ? `/contact?type=${type}` : "/contact";
+}

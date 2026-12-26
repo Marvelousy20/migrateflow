@@ -12,7 +12,7 @@ export default function SettingsPage() {
       <PageHeader
         kicker="Settings"
         title="Workspace storage"
-        copy="Non-sensitive project metadata and integration drafts are saved in this browser so you can return to them. CSV record contents stay in memory for the current session only."
+        copy="Non-sensitive project metadata and integration drafts are saved in this browser so you can return to them. CSV record contents stay in memory for the current session only. AI mapping sends headers and a small sample of rows to the server."
       />
       <section className="max-w-2xl rounded-[14px] border border-line bg-white p-5">
         <dl className="space-y-3 text-sm">

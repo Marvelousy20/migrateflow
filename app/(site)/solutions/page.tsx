@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Solutions",
   description:
-    "Migration and integration planning for SMEs, commerce operators, manufacturers, enterprises, agencies and SaaS onboarding teams.",
+    "AI-powered migration and integration for SMEs, commerce operators, manufacturers, enterprises, agencies and SaaS onboarding teams.",
   path: "/solutions",
 });
 
@@ -27,7 +27,7 @@ const solutions = [
   },
   {
     title: "Implementation agencies",
-    copy: "Prepare client records with visible mappings and approvals instead of undocumented spreadsheet work.",
+    copy: "Prepare client records with AI-assisted mappings and visible approvals instead of undocumented spreadsheet work.",
   },
   {
     title: "SaaS onboarding teams",
@@ -40,12 +40,13 @@ export default function SolutionsPage() {
     <>
       <section className="section-pad">
         <div className="container-page max-w-3xl">
-          <p className="kicker">Solutions</p>
+          <p className="kicker">AI-powered solutions</p>
           <h1 className="mt-3 text-4xl md:text-5xl">Different operators. The same need to keep records usable.</h1>
           <p className="mt-5 text-lg leading-8 text-steel">
-            Gberaflow is designed for businesses worldwide. Dates, currencies, time zones
-            and record structures vary by market, so preparation has to respect the source
-            data rather than assume a single format.
+            Gberaflow is an AI-powered migration and integration platform for businesses
+            worldwide. Dates, currencies, time zones and record structures vary by market,
+            so preparation has to respect the source data rather than assume a single
+            format.
           </p>
         </div>
       </section>

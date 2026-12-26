@@ -60,12 +60,12 @@ export default function ProjectDetailPage() {
           <ul className="mt-4 space-y-2 text-sm">
             <li>
               <Link href={`/workspace/preparation?project=${project.id}`} className="text-cobalt">
-                Map source fields to a destination schema
+                Review AI-assisted field mapping
               </Link>
             </li>
             <li>
               <Link href={`/workspace/validation?project=${project.id}`} className="text-cobalt">
-                Review local validation
+                Review validation results
               </Link>
             </li>
             <li>

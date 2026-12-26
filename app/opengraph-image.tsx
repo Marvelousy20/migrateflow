@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Gberaflow — Change your software. Keep your business moving.";
+export const alt = "Gberaflow — AI-Powered Software Migration & Integration";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -48,7 +48,7 @@ export default function OpenGraphImage() {
           Change your software. Keep your business moving.
         </div>
         <div style={{ display: "flex", color: "#607084", fontSize: 26 }}>
-          AI-powered migration and integration
+          AI-Powered Software Migration & Integration
         </div>
       </div>
     ),

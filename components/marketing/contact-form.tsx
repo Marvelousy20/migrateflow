@@ -1,75 +1,84 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
-import { contact, enquiryTypes } from "@/lib/config/contact";
-import { site } from "@/lib/config/site";
-import { isEmail, required } from "@/lib/validation";
-
-type Errors = Partial<
-  Record<"name" | "email" | "company" | "type" | "message", string>
->;
+import { contact, enquiryTypes, isEnquiryType } from "@/lib/config/contact";
+import { validateEnquiry, type EnquiryErrors } from "@/lib/contact/enquiry";
 
 export function ContactForm() {
+  const searchParams = useSearchParams();
+  const presetType = searchParams.get("type");
+  const startedAtRef = useRef<number | null>(null);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [type, setType] = useState("");
+  const [typeOverride, setTypeOverride] = useState<string | null>(null);
   const [source, setSource] = useState("");
   const [destination, setDestination] = useState("");
   const [message, setMessage] = useState("");
-  const [errors, setErrors] = useState<Errors>({});
-  const [draft, setDraft] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [formError, setFormError] = useState("");
+  const type = typeOverride ?? (isEnquiryType(presetType) ? presetType : "");
 
-  const mailto = useMemo(() => {
-    if (!contact.email || !draft) return null;
-    return `mailto:${contact.email}?subject=${encodeURIComponent(`${site.name} ${type} enquiry`)}&body=${encodeURIComponent(draft)}`;
-  }, [draft, type]);
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
 
-  function validate(): Errors {
-    const next: Errors = {};
-    const nameError = required(name, "Full name");
-    const emailError =
-      required(email, "Business email") ?? (isEmail(email) ? null : "Enter a valid business email.");
-    const companyError = required(company, "Company");
-    const typeError = required(type, "Enquiry type");
-    const messageError = required(message, "Message");
-    if (nameError) next.name = nameError;
-    if (emailError) next.email = emailError;
-    if (companyError) next.company = companyError;
-    if (typeError) next.type = typeError;
-    if (messageError) next.message = messageError;
-    return next;
-  }
-
-  function onSubmit(event: React.FormEvent) {
+  async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
-    const next = validate();
+    const next = validateEnquiry({ name, email, company, type, source, destination, message });
     setErrors(next);
-    setCopied(false);
+    setFormError("");
     if (Object.keys(next).length) return;
-    const typeLabel = enquiryTypes.find((item) => item.value === type)?.label ?? type;
-    setDraft(
-      [
-        `Name: ${name.trim()}`,
-        `Business email: ${email.trim()}`,
-        `Company: ${company.trim()}`,
-        `Enquiry type: ${typeLabel}`,
-        source.trim() ? `Source: ${source.trim()}` : null,
-        destination.trim() ? `Destination: ${destination.trim()}` : null,
-        "",
-        message.trim(),
-      ]
-        .filter(Boolean)
-        .join("\n"),
-    );
+
+    setStatus("submitting");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          company,
+          type,
+          source,
+          destination,
+          message,
+          website,
+          startedAt: startedAtRef.current ?? 0,
+        }),
+      });
+      const payload = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string; errors?: EnquiryErrors }
+        | null;
+      if (!response.ok || !payload?.ok) {
+        if (payload?.errors) setErrors(payload.errors);
+        setFormError(payload?.error || "The enquiry could not be delivered. Please try again.");
+        setStatus("error");
+        return;
+      }
+      setStatus("success");
+    } catch {
+      setFormError("The enquiry could not be delivered. Please try again or email admin@gberaflow.com.");
+      setStatus("error");
+    }
   }
 
-  async function copyDraft() {
-    await navigator.clipboard.writeText(draft);
-    setCopied(true);
+  if (status === "success") {
+    return (
+      <div className="rounded-[12px] border border-line bg-paper p-5" role="status">
+        <p className="text-lg font-semibold text-ink">Enquiry delivered</p>
+        <p className="mt-2 text-steel">
+          Your message was accepted for delivery to {contact.email}. The team will reply
+          to the business email you provided.
+        </p>
+      </div>
+    );
   }
 
   return (
@@ -108,7 +117,7 @@ export function ContactForm() {
         <Select
           id="type"
           value={type}
-          onChange={(event) => setType(event.target.value)}
+          onChange={(event) => setTypeOverride(event.target.value)}
           aria-invalid={Boolean(errors.type)}
         >
           <option value="">Select an enquiry type</option>
@@ -139,30 +148,24 @@ export function ContactForm() {
           aria-invalid={Boolean(errors.message)}
         />
       </Field>
-      <Button type="submit">Prepare enquiry</Button>
-      {draft ? (
-        <div className="rounded-[12px] border border-line bg-paper p-4">
-          <p className="text-sm font-medium text-ink">Enquiry prepared</p>
-          <p className="mt-1 text-sm text-steel">
-            Open your email client to send this enquiry to {contact.email}, or copy the
-            details below.
-          </p>
-          <pre className="mt-3 overflow-x-auto whitespace-pre-wrap text-sm text-ink">{draft}</pre>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button type="button" variant="secondary" onClick={copyDraft}>
-              {copied ? "Copied" : "Copy enquiry"}
-            </Button>
-            {mailto ? (
-              <a
-                href={mailto}
-                className="inline-flex min-h-11 items-center rounded-[10px] border border-line bg-white px-4 text-sm font-semibold"
-              >
-                Open email
-              </a>
-            ) : null}
-          </div>
-        </div>
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+        />
+      </div>
+      {formError ? (
+        <p className="text-sm text-danger" role="alert">
+          {formError}
+        </p>
       ) : null}
+      <Button type="submit" disabled={status === "submitting"}>
+        {status === "submitting" ? "Sending enquiry…" : "Send enquiry"}
+      </Button>
     </form>
   );
 }

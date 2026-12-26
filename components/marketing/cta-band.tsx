@@ -1,11 +1,14 @@
 import { ButtonLink } from "@/components/ui/button";
+import { enquiryHref } from "@/lib/config/contact";
 
 export function CtaBand({
   title = "Plan the move before records leave the source system.",
   copy = "Start a migration project, or send a scoped enquiry if you need a supported route confirmed.",
+  enquiryType = "migration",
 }: {
   title?: string;
   copy?: string;
+  enquiryType?: "migration" | "integration" | "enterprise" | "white-label" | "onboarding";
 }) {
   return (
     <section className="section-pad">
@@ -20,7 +23,11 @@ export function CtaBand({
             <ButtonLink href="/workspace/projects/new" variant="inverse">
               Start a migration
             </ButtonLink>
-            <ButtonLink href="/contact" variant="secondary" className="border-white/30 bg-transparent text-white hover:bg-white/10">
+            <ButtonLink
+              href={enquiryHref(enquiryType)}
+              variant="secondary"
+              className="border-white/30 bg-transparent text-white hover:bg-white/10"
+            >
               Request a quote
             </ButtonLink>
           </div>

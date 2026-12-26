@@ -10,8 +10,8 @@ export function SiteFooter() {
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-6 text-steel">
-            AI-powered migration and integration for businesses changing or connecting
-            operational software.
+            AI-powered software migration and integration for businesses changing or
+            connecting operational systems worldwide.
           </p>
           <p className="mt-3 text-sm">
             <a href={`mailto:${contact.email}`} className="text-steel hover:text-ink">
@@ -26,7 +26,7 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="container-page flex flex-col gap-2 py-5 text-sm text-steel sm:flex-row sm:items-center sm:justify-between">
           <p>© {site.name}</p>
-          <p>Migration and ongoing integration, planned with explicit approval.</p>
+          <p>AI-powered migration and integration, with explicit approval.</p>
         </div>
       </div>
     </footer>

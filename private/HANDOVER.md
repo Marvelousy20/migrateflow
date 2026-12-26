@@ -1,30 +1,37 @@
 # Gberaflow handover
 
-Public pages do not invent contact, legal or commercial details. The following items still need owner confirmation before launch.
+Public pages use Gberaflow as the only brand name. The published contact email is admin@gberaflow.com. Canonical URLs use https://www.gberaflow.com.
 
-## Contact
+## Contact delivery
 
-- The published contact email is admin@gberaflow.com.
-- No phone number or postal address was provided.
-- The contact form prepares an enquiry that can be opened in the visitor’s email client. The website itself does not confirm mailbox delivery.
-- A server-side delivery integration is still needed if enquiries should be submitted without relying on the visitor’s email client.
+- The contact form posts to `/api/contact`.
+- Delivery uses the Resend SDK and the published `contact-enquiry` template when `RESEND_API_KEY` is set.
+- `CONTACT_FROM_EMAIL` must be a verified sender. `CONTACT_TO_EMAIL` defaults to admin@gberaflow.com.
+- Success is shown only after Resend accepts the message and returns an id.
+- If the key is missing, the form reports that delivery is not configured. It does not claim the enquiry was sent.
+- Spam protection uses a honeypot, a minimum fill time, server-side validation and rate limiting.
 
-## Legal
+## AI mapping
 
-- The legal operator name and registered address are not confirmed. Privacy questions can be sent to admin@gberaflow.com.
-- Privacy and Terms describe the current frontend behaviour only.
-- No jurisdiction, refund policy or governing law has been invented.
-- Legal review is required before commercial launch.
+- `/api/mapping` generates structured field-mapping suggestions on the server.
+- Configure `AI_GATEWAY_API_KEY` or `OPENAI_API_KEY`. `AI_MAPPING_MODEL` defaults to `google/gemini-3.8-flash`.
+- The workspace sends source headers, destination fields and a small sample of row values.
+- Suggestions remain reviewable. Users must approve mappings before validation and export.
+- Deterministic validation still checks required fields, duplicates and date formats.
+- If AI is not configured, the API returns an error. Manual mapping remains available. Results are not fabricated.
 
-## Commercial
+## Workspace boundaries
 
-- Published USD figures follow the product specification: Starter migration from $149, Business migration from $499, Enterprise custom quote, ongoing integration from $49/month.
-- Owner approval is required before these figures are treated as binding offers.
-- Checkout and paid activation are not operational.
+- Project metadata and integration drafts stay in browser local storage.
+- CSV record contents stay in memory for the current session.
+- Mapped CSV exports and validation reports are preparation outputs. They are not a completed destination migration.
+- Direct destination connectors are not implemented. Unsupported routes use the enquiry workflow.
+- No API keys are exposed in frontend code. The workspace does not request system passwords or database credentials.
 
-## Product
+## Commercial and legal
 
-- Live connectors, destination transfers, authentication, payments and webhooks are not implemented.
-- Project metadata and integration drafts stay in browser local storage. CSV record contents stay in memory for the session.
-- Local validation is not destination verification and is not a completed migration.
-- The workspace adapter boundary is ready for a future server integration. No secrets are stored in client code.
+- Published prices are the commercial rates specified for this site. Final cost depends on volume, complexity, systems and verification.
+- Checkout is not implemented. Engagements start with a quote enquiry.
+- Privacy and Terms describe the current contact, AI mapping and workspace behaviour.
+- No legal entity, governing law, security certification or regulatory claim has been invented.
+- Legal review is still required before commercial launch.

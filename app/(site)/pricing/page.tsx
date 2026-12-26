@@ -1,13 +1,14 @@
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq";
 import { ButtonLink } from "@/components/ui/button";
+import { enquiryHref, type EnquiryType } from "@/lib/config/contact";
 import { pricing } from "@/lib/config/pricing";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Pricing",
   description:
-    "Proposed migration fees and ongoing integration plans. Scope, volume and verification requirements are confirmed by quote.",
+    "Migration fees from $149 and ongoing integration from $49/month. Final cost depends on data volume, complexity, source and destination systems, and verification requirements.",
   path: "/pricing",
 });
 
@@ -15,12 +16,12 @@ const faqs = [
   {
     question: "Are these one-time fees or subscriptions?",
     answer:
-      "Starter, Business and Enterprise figures are one-time migration offers. Ongoing integration is a separate monthly plan. The two are not combined into a single toggle.",
+      "Starter Migration, Business Migration and Enterprise Migration are one-time fees. Ongoing Integration is a separate monthly plan. The two are quoted independently.",
   },
   {
     question: "What changes the migration price?",
     answer:
-      "Complexity, record volume, the supported route and the verification required. A quote confirms scope before work begins.",
+      "Final migration costs depend on data volume, complexity, source and destination systems, and verification requirements. A quote confirms scope before work begins.",
   },
   {
     question: "Do these plans include unlimited records?",
@@ -30,7 +31,7 @@ const faqs = [
   {
     question: "Can I pay online today?",
     answer:
-      "A migration or integration begins with a quote or enquiry so scope, volume and verification can be confirmed.",
+      "A migration or integration begins with a quote so scope, volume and verification can be confirmed. Online checkout is not required for a scoped engagement.",
   },
 ];
 
@@ -39,11 +40,12 @@ export default function PricingPage() {
     <>
       <section className="section-pad">
         <div className="container-page max-w-3xl">
-          <p className="kicker">Pricing</p>
+          <p className="kicker">AI-powered pricing</p>
           <h1 className="mt-3 text-4xl md:text-5xl">Migration fees and integration plans, kept distinct.</h1>
           <p className="mt-5 text-lg leading-8 text-steel">
-            Figures below are proposed launch offers in USD. Final scope depends on
-            complexity, volume, supported route and verification requirements.
+            Commercial rates are shown in USD. Final migration costs depend on data
+            volume, complexity, source and destination systems, and verification
+            requirements. Every engagement starts with a quote.
           </p>
         </div>
       </section>
@@ -62,7 +64,10 @@ export default function PricingPage() {
                 ))}
               </ul>
               <div className="mt-6">
-                <ButtonLink href="/contact" variant={plan.id === "business" ? "primary" : "secondary"}>
+                <ButtonLink
+                  href={enquiryHref(plan.enquiryType as EnquiryType)}
+                  variant={plan.id === "business" ? "primary" : "secondary"}
+                >
                   Request a quote
                 </ButtonLink>
               </div>
@@ -86,7 +91,7 @@ export default function PricingPage() {
               </ul>
             </div>
             <div>
-              <ButtonLink href="/contact" variant="inverse">
+              <ButtonLink href={enquiryHref("integration")} variant="inverse">
                 Enquire about integration
               </ButtonLink>
             </div>
@@ -98,10 +103,11 @@ export default function PricingPage() {
         <div className="container-page grid gap-4 md:grid-cols-2">
           {pricing.packages.map((item) => (
             <article key={item.name} className="rounded-[14px] border border-line bg-white p-6">
-              <h2 className="text-2xl">{item.name}</h2>
+              <p className="mono text-xs uppercase tracking-[0.12em] text-cobalt">Custom pricing</p>
+              <h2 className="mt-3 text-2xl">{item.name}</h2>
               <p className="mt-3 text-steel">{item.summary}</p>
               <div className="mt-5">
-                <ButtonLink href="/contact" variant="secondary">
+                <ButtonLink href={enquiryHref(item.enquiryType as EnquiryType)} variant="secondary">
                   Send a scoped enquiry
                 </ButtonLink>
               </div>

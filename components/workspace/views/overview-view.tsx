@@ -19,7 +19,7 @@ export default function WorkspaceOverviewPage() {
       <PageHeader
         kicker="Workspace"
         title="Overview"
-        copy="Plan a migration, prepare a selected export and review local validation before any destination transfer."
+        copy="Plan an AI-assisted migration, prepare a selected export, review mappings and validate records before any destination transfer."
         action={<ButtonLink href="/workspace/projects/new">New migration</ButtonLink>}
       />
       {projects.length === 0 ? (
@@ -42,7 +42,7 @@ export default function WorkspaceOverviewPage() {
           <section className="rounded-[14px] border border-line bg-white p-5">
             <p className="text-sm text-steel">Destination transfer</p>
             <p className="mt-2 text-lg font-semibold">Not started</p>
-            <p className="mt-1 text-sm text-steel">Local preparation is separate from destination verification.</p>
+            <p className="mt-1 text-sm text-steel">Preparation and validation are separate from a completed destination migration.</p>
           </section>
           <section className="rounded-[14px] border border-line bg-white p-5 lg:col-span-3">
             <div className="flex items-center justify-between">
